@@ -62,7 +62,7 @@ ssh -N -L 8222:127.0.0.1:8222 <usuario>@<host>
 
 ```bash
 tailscale serve --bg --https=8443 http://127.0.0.1:8222
-# abrir https://<host>.<tailnet>.ts.net:8443
+# abrir https://<host>.<tailnet-domain>:8443
 ```
 
 ## 6. Verificar

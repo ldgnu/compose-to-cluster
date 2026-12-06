@@ -66,7 +66,7 @@ Lo que veo cuando lo dibujo:
 
 Dos patrones conviviendo, sin un criterio claro:
 
-1. **Bind mounts** a `/home/ubuntu/self-hosted/<servicio>/data` — 20 servicios.
+1. **Bind mounts** a `~/self-hosted/<servicio>/data` — 20 servicios.
 2. **Volúmenes nombrados de Docker** — 4 servicios.
 
 Es cómodo para respaldar con `tar`, pero mezcla "dato de aplicación" con "mi home". En Kubernetes

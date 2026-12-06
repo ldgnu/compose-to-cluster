@@ -8,6 +8,10 @@
 
 [![Vista del sitio](https://image.thum.io/get/width/1200/crop/720/https://ldgnu.github.io/compose-to-cluster/)](https://ldgnu.github.io/compose-to-cluster/)
 
+![Demo: un Pod eliminado es recreado por el ReplicaSet](docs/evidencia/demo.gif)
+
+<sub>DEMO · un Pod eliminado, recreado por el ReplicaSet en segundos. Sin intervención humana.</sub>
+
 ---
 
 ## El problema
