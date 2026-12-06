@@ -1,85 +1,76 @@
-# Compose to Cluster
+# COMPOSE → CLUSTER
 
-[![Sitio](https://img.shields.io/badge/sitio-ver%20online-ff8a1f?style=flat-square)](https://ldgnu.github.io/compose-to-cluster/)
-[![Estado](https://img.shields.io/badge/cl%C3%BAster-online-3fe0d0?style=flat-square)](#estado-por-fase)
+### 34 contenedores. Un solo disco. 1.8 GB en swap. Y un clúster de Kubernetes que llevaba un mes corriendo sin que nadie supiera qué tenía adentro.
 
-**Proyecto personal de infraestructura:** migración documentada de un homelab de 34 servicios en
-Docker a Kubernetes.
+[![ABRIR LA BITÁCORA](https://img.shields.io/badge/%E2%96%B6%20ABRIR%20LA%20BIT%C3%81CORA-ff8a1f?style=for-the-badge&logo=githubpages&logoColor=black)](https://ldgnu.github.io/compose-to-cluster/)
+[![Kubernetes](https://img.shields.io/badge/Kubernetes-k3s-3fe0d0?style=for-the-badge&logo=kubernetes&logoColor=black)](https://ldgnu.github.io/compose-to-cluster/)
+[![Docker](https://img.shields.io/badge/Docker-Compose-2496ed?style=for-the-badge&logo=docker&logoColor=white)](https://ldgnu.github.io/compose-to-cluster/)
 
-## En treinta segundos
+[![Vista del sitio](https://image.thum.io/get/width/1200/crop/720/https://ldgnu.github.io/compose-to-cluster/)](https://ldgnu.github.io/compose-to-cluster/)
 
-Mantengo 34 servicios corriendo en un servidor propio: gestor de contraseñas, notas, lector de
-RSS, mensajería, monitoreo y ocho aplicaciones que escribí. Todo lo administro yo, sobre un
-servidor ARM de 2 vCPU.
+---
 
-Este repositorio documenta cómo los estoy migrando a Kubernetes sin romper nada: qué auditar
-antes de mover, qué servicios se quedan y cuáles no, cómo garantizar que los datos sobrevivan, y
-cómo probar que el backup sirve antes de confiar en él.
+## El problema
 
-No es un tutorial ni una lista de comandos. Es el registro real de las decisiones, con lo que medí
-y lo que me equivoqué.
+Administro un homelab con **34 servicios** —gestor de contraseñas, notas, RSS, mensajería,
+monitoreo y ocho aplicaciones propias— sobre un servidor ARM de 2 vCPU. Todo en Docker Compose,
+con la configuración repartida en tres árboles distintos y sin una sola prueba de restore.
 
-## Resultados hasta ahora
+La decisión no fue "migrar a Kubernetes porque sí". Fue auditar primero, medir después, y mover
+solo lo que se beneficia.
 
-- **34 servicios** inventariados y clasificados para migración, con sus dependencias de red.
-- **23 GB de disco** liberados y **1,2 GB de RAM** recuperada, sin tocar un solo dato.
-- **Backup y restore verificados** con una prueba real de recuperación del gestor de contraseñas.
-- **Clúster k3s administrado desde cero**, con nodo `Ready` y cero reinicios.
-- **Riesgos corregidos**: contenedores privilegiados, sockets de Docker expuestos y bases de
-  datos en redes compartidas.
-- **Decisiones documentadas** en ADRs y procedimientos operativos en runbooks.
+## Los números
+
+| Antes | Después |
+|---|---|
+| 110 GB de disco usado | **87 GB** (23 GB recuperados) |
+| 7.1 GB de RAM con 1.8 GB en swap | **1.2 GB liberados**, sin tocar datos |
+| Componentes del clúster con **236 reinicios** | **0 reinicios** en un clúster limpio |
+| Backup nunca restaurado | **Restore verificado**, con runbook escrito |
+| 3 fuentes de verdad para los compose | Una sola, versionada |
+
+## Qué hay en la bitácora
+
+- **Auditoría completa** de 34 servicios: imágenes, volúmenes, redes, dependencias y riesgos,
+  sin exponer un solo secreto.
+- **Clasificación con criterio**: migrar, mantener, reemplazar, eliminar o investigar. Con el
+  motivo técnico de cada una.
+- **ADRs**: por qué single-node, por qué el backup va antes que el clúster.
+- **Cinco incidentes reales** y la regla que dejó cada uno: el mount que tapó un binario, la probe
+  que miraba el puerto equivocado, el OOMKilled, las dos réplicas de un stateful, la primera
+  descarga de 690 MB.
+- **Runbook de restore** probado de punta a punta.
+- **Compose vs Kubernetes**, concepto por concepto.
 
 ## Stack
 
-Docker · Docker Compose · Kubernetes (k3s) · containerd · Linux (Ubuntu ARM64) · redes de
-contenedores · SQLite · Prometheus · Cloudflare Tunnel · Tailscale
+Docker · Docker Compose · Kubernetes (k3s) · containerd · Linux (Ubuntu ARM64, Debian x86_64) ·
+redes de contenedores · SQLite · Prometheus · Cloudflare Tunnel · Tailscale
 
-## Estado por fase
+## Estado
 
 | Fase | Qué hice | Estado |
 |---|---|---|
-| 0 | Auditar la infraestructura Docker | Completada |
-| 0.5 | Verificar backup y restore del gestor de contraseñas | Completada |
+| 0 | Auditar la infraestructura | Completada |
+| 0.5 | Verificar backup y restore | Completada |
 | 1 | Limpiar el host | Completada |
-| 2 | Instalar un clúster k3s single-node | Completada |
-| 3 | Migrar el primer servicio | En curso |
+| 2 | Clúster k3s single-node | Completada |
+| 3 | Primeros servicios (DNS, Home Assistant) | **En curso** |
 | 4 | Servicios sin estado | Pendiente |
 | 5 | Servicios con datos | Pendiente |
 | 6 | El gestor de contraseñas, último | Pendiente |
 
-## La regla que me puse
+## Honestidad
 
-No migro por moda. Migro cuando Kubernetes resuelve un problema real o me enseña algo que vale
-la pena. Lo que no cumple eso se queda en Docker, y lo justifico por escrito.
+Esto es un **homelab**, no producción. Un solo nodo, sin alta disponibilidad, con un disco
+mecánico. Lo que muestra no es escala: es criterio, medición y la costumbre de probar que las
+cosas funcionan antes de confiar en ellas.
 
-## Mapa del repositorio
+## Documentación
 
-- `docs/01-arquitectura-actual.md` — cómo era todo al empezar
-- `docs/02-auditoria.md` — hallazgos, mediciones y clasificación de servicios
-- `docs/03-backup-y-restore.md` — el sistema de backup y cómo lo verifiqué
-- `docs/04-decisiones.md` — ADRs: qué decidí y por qué
-- `docs/05-diario.md` — bitácora del trabajo
-- `docs/06-como-contarlo.md` — cómo presentar este proyecto en una entrevista
-- `docs/07-compose-vs-kubernetes.md` — traducción concepto por concepto
-- `docs/08-hellfish-onprem.md` — clúster on-prem, servicios locales e incidentes
-- `docs/evidencia/` — capturas sanitizadas del clúster real
-- `docs/runbooks/` — procedimientos que probé
-
-## Sobre los datos personales
-
-El repo es público, así que reemplacé IPs, dominios y rutas personales por placeholders
-(`<tailscale-ip>`, `ejemplo.com`, `<usuario>`). Los nombres de servicios quedan porque no son
-sensibles y ayudan a entender el contexto.
+Toda la bitácora está en [`docs/`](docs/), y la versión visual en
+**[ldgnu.github.io/compose-to-cluster](https://ldgnu.github.io/compose-to-cluster/)**.
 
 ## Licencia
 
 Documentación bajo CC BY 4.0. El código de ejemplo, MIT.
-
-## Vista del sitio
-
-[![Vista del sitio](https://image.thum.io/get/width/1200/crop/900/https://ldgnu.github.io/compose-to-cluster/)](https://ldgnu.github.io/compose-to-cluster/)
-
-Versión visual: **[ldgnu.github.io/compose-to-cluster](https://ldgnu.github.io/compose-to-cluster/)**
-
-> La captura de arriba se genera con un servicio externo (thum.io). Para que el README no dependa
-> de terceros, conviene reemplazarla por una captura propia en `docs/evidencia/site.png`.
