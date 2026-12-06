@@ -57,6 +57,9 @@ la pena. Lo que no cumple eso se queda en Docker, y lo justifico por escrito.
 - `docs/04-decisiones.md` — ADRs: qué decidí y por qué
 - `docs/05-diario.md` — bitácora del trabajo
 - `docs/06-como-contarlo.md` — cómo presentar este proyecto en una entrevista
+- `docs/07-compose-vs-kubernetes.md` — traducción concepto por concepto
+- `docs/08-hellfish-onprem.md` — clúster on-prem, servicios locales e incidentes
+- `docs/evidencia/` — capturas sanitizadas del clúster real
 - `docs/runbooks/` — procedimientos que probé
 
 ## Sobre los datos personales
