@@ -1,5 +1,8 @@
 # Compose to Cluster
 
+[![Sitio](https://img.shields.io/badge/sitio-ver%20online-ff8a1f?style=flat-square)](https://ldgnu.github.io/compose-to-cluster/)
+[![Estado](https://img.shields.io/badge/cl%C3%BAster-online-3fe0d0?style=flat-square)](#estado-por-fase)
+
 **Proyecto personal de infraestructura:** migración documentada de un homelab de 34 servicios en
 Docker a Kubernetes.
 
@@ -71,3 +74,14 @@ sensibles y ayudan a entender el contexto.
 ## Licencia
 
 Documentación bajo CC BY 4.0. El código de ejemplo, MIT.
+
+## Vista del sitio
+
+La versión visual de esta bitácora está publicada en
+**[ldgnu.github.io/compose-to-cluster](https://ldgnu.github.io/compose-to-cluster/)**.
+
+Para mostrarla acá, agregar una captura en `docs/evidencia/site.png` y este bloque arriba:
+
+```markdown
+[![Vista del sitio](docs/evidencia/site.png)](https://ldgnu.github.io/compose-to-cluster/)
+```
