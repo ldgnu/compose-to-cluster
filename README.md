@@ -77,11 +77,9 @@ Documentación bajo CC BY 4.0. El código de ejemplo, MIT.
 
 ## Vista del sitio
 
-La versión visual de esta bitácora está publicada en
-**[ldgnu.github.io/compose-to-cluster](https://ldgnu.github.io/compose-to-cluster/)**.
+[![Vista del sitio](https://image.thum.io/get/width/1200/crop/900/https://ldgnu.github.io/compose-to-cluster/)](https://ldgnu.github.io/compose-to-cluster/)
 
-Para mostrarla acá, agregar una captura en `docs/evidencia/site.png` y este bloque arriba:
+Versión visual: **[ldgnu.github.io/compose-to-cluster](https://ldgnu.github.io/compose-to-cluster/)**
 
-```markdown
-[![Vista del sitio](docs/evidencia/site.png)](https://ldgnu.github.io/compose-to-cluster/)
-```
+> La captura de arriba se genera con un servicio externo (thum.io). Para que el README no dependa
+> de terceros, conviene reemplazarla por una captura propia en `docs/evidencia/site.png`.
